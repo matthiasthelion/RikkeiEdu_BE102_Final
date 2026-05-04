@@ -68,6 +68,32 @@ public class CustomerDAOImpl implements CustomerDAO{
         return customer;
     }
 
+    public Customer getCustomerByPhoneNumber(String phoneNumber) {
+        Connection con;
+        CallableStatement cs = null;
+        ResultSet rs = null;
+        Customer customer = new Customer();
+        con = DBConnectionUtil.getConnection();
+        try {
+            cs = con.prepareCall("select * from customer where phone = ?;");
+            cs.setString(1, phoneNumber);
+            rs = cs.executeQuery();
+            while (rs.next()) {
+
+                customer.setId(rs.getInt("id"));
+                customer.setName(rs.getString("name"));
+                customer.setAddress(rs.getString("address"));
+                customer.setPhone(rs.getString("phone"));
+                customer.setEmail(rs.getString("email"));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }finally {
+            DBConnectionUtil.closeAll(con,cs,rs);
+        }
+        return customer;
+    }
+
     @Override
     public void addCustomer(Customer customer) {
         Connection con;
@@ -91,7 +117,24 @@ public class CustomerDAOImpl implements CustomerDAO{
 
     @Override
     public void updateCustomer(Customer customer) {
+        Connection con;
+        CallableStatement cs = null;
+        con = DBConnectionUtil.getConnection();
+        try {
+            cs = con.prepareCall("update customer set name = ?, address = ?, phone = ?, email = ? where id = ?;");
+            cs.setString(1, customer.getName());
+            cs.setString(2, customer.getAddress());
+            cs.setString(3, customer.getPhone());
+            cs.setString(4, customer.getEmail());
+            cs.setInt(5, customer.getId());
 
+            int rs = cs.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }finally {
+            DBConnectionUtil.closeAll(con,cs,null);
+        }
+        return;
     }
 
     @Override
