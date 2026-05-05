@@ -22,8 +22,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class InvoiceUI {
-    public static void InvoiceMainUI() {
-    }
+
 
     public static void WriteInvoice() {
         Scanner sc = new Scanner(System.in);
@@ -68,6 +67,11 @@ public class InvoiceUI {
             System.out.println(p.getFormattedPrice());
             System.out.print("Nhập số lượng mua: ");
             prodcount = DataValidationUtils.parseInt(sc.nextLine());
+            if(prodcount <= 0) continue;
+            if(prodcount > p.getStock()) {
+                System.err.printf("Kho hàng không còn đủ. Hiện còn %d sản phẩm.\n", p.getStock());
+                continue;
+            }
             invoiceDetails.add(new InvoiceDetail(invoiceId, p.getId(), prodcount, p.getPrice()));
             totalPrice += prodcount * p.getPrice();
         }

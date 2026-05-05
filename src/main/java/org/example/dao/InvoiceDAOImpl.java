@@ -34,7 +34,8 @@ public class InvoiceDAOImpl implements InvoiceDAO{
                 invoices.add(invoice);
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,rs);
         }
@@ -61,7 +62,8 @@ public class InvoiceDAOImpl implements InvoiceDAO{
                 );
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,rs);
         }
@@ -88,7 +90,8 @@ public class InvoiceDAOImpl implements InvoiceDAO{
                 invoiceDetails.add(invoiceDetail);
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,rs);
         }

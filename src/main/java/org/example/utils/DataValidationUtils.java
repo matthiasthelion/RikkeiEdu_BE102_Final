@@ -28,6 +28,10 @@ public class DataValidationUtils {
 
     public static double parsePrice(String str){
         try{
+            double priceDouble = Double.parseDouble(str);
+            if(priceDouble < 0){
+                return -1;
+            }
             return Double.parseDouble(str);
         }catch (NumberFormatException e){
             return -1;

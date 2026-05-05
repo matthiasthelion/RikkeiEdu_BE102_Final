@@ -134,9 +134,9 @@ public class MainMenu {
                             price = DataValidationUtils.parsePrice(sc.nextLine());
                         }
                         int stock = -1;
-                        while (price == -1){
+                        while (stock < 0){
                             System.out.println("Nhập số lượng tồn kho ban đầu");
-                            price = DataValidationUtils.parsePrice(sc.nextLine());
+                            stock = DataValidationUtils.parseInt(sc.nextLine());
                         }
                         productDAO.addProduct(new Product(name, brand, price, stock));
                         break;
@@ -169,7 +169,11 @@ public class MainMenu {
                             System.out.println("Nhập mã sản phẩm đã ngừng kinh doanh");
                             productIDD = DataValidationUtils.parseInt(sc.nextLine());
                         }
-                        productDAO.deleteProduct(productIDD);
+                        Product productD = productDAO.getProductById(productIDD);
+                        System.out.printf("%s - %s\n", productD.getName(), productD.getBrand());
+                        System.out.println("Xác nhận xóa? (yes/no):");
+                        String confirm = sc.nextLine();
+                        if(confirm.equalsIgnoreCase("yes")) productDAO.deleteProduct(productIDD);
                         break;
                     case 5:
                         System.out.print("Nhập hãng sản phẩm cần tìm: ");
@@ -298,7 +302,11 @@ public class MainMenu {
                             System.out.println("Nhập mã khách hàng cần xóa");
                             customerIDU = DataValidationUtils.parseInt(sc.nextLine());
                         }
-                        customerDAO.deleteCustomer(customerIDD);
+                        Customer customerD = customerDAO.getCustomerById(customerIDD);
+                        System.out.printf("%s - %s\n", customerD.getName(), customerD.getAddress());
+                        System.out.println("Xác nhận xóa? (yes/no):");
+                        String confirm = sc.nextLine();
+                        if(confirm.equalsIgnoreCase("yes")) customerDAO.deleteCustomer(customerIDD);
                         break;
                     case 5:
                         init();

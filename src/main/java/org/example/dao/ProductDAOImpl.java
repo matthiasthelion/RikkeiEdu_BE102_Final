@@ -34,7 +34,8 @@ public class ProductDAOImpl implements ProductDAO{
                 products.add(product);
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,rs);
         }
@@ -61,7 +62,8 @@ public class ProductDAOImpl implements ProductDAO{
                 product.setStock(rs.getInt("stock"));
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,rs);
         }
@@ -89,7 +91,8 @@ public class ProductDAOImpl implements ProductDAO{
                 products.add(product);
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,rs);
         }
@@ -118,7 +121,8 @@ public class ProductDAOImpl implements ProductDAO{
                 products.add(product);
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,rs);
         }
@@ -145,7 +149,8 @@ public class ProductDAOImpl implements ProductDAO{
                 products.add(product);
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,rs);
         }
@@ -166,7 +171,8 @@ public class ProductDAOImpl implements ProductDAO{
 
             int rs = cs.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,null);
         }
@@ -187,7 +193,8 @@ public class ProductDAOImpl implements ProductDAO{
 
             int rs = cs.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,null);
         }
@@ -205,7 +212,8 @@ public class ProductDAOImpl implements ProductDAO{
 
             int rs = cs.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,null);
         }

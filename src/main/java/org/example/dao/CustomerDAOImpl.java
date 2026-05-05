@@ -33,7 +33,8 @@ public class CustomerDAOImpl implements CustomerDAO{
                 customers.add(customer);
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,rs);
         }
@@ -61,7 +62,8 @@ public class CustomerDAOImpl implements CustomerDAO{
                 customer.setEmail(rs.getString("email"));
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,rs);
         }
@@ -87,7 +89,8 @@ public class CustomerDAOImpl implements CustomerDAO{
                 customer.setEmail(rs.getString("email"));
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,rs);
         }
@@ -108,7 +111,8 @@ public class CustomerDAOImpl implements CustomerDAO{
 
             int rs = cs.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,null);
         }
@@ -130,7 +134,8 @@ public class CustomerDAOImpl implements CustomerDAO{
 
             int rs = cs.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,null);
         }
@@ -148,7 +153,8 @@ public class CustomerDAOImpl implements CustomerDAO{
 
             int rs = cs.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }finally {
             DBConnectionUtil.closeAll(con,cs,null);
         }

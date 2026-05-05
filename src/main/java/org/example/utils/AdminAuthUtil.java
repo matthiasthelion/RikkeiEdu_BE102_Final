@@ -92,7 +92,8 @@ public class AdminAuthUtil {
             }
         }
         catch (Exception e) {
-            throw new RuntimeException(e);
+            //throw new RuntimeException(e);
+            System.err.println(e.getMessage());
         }
         return null;
     }
